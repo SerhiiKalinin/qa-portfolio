@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111e">
+  <meta name="description" content="QA portfolio of Serhii Kalinin — manual testing, API testing, and test automation examples.">
+  <title>Portfolio — Serhii Kalinin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar" id="home">
+    <a class="brand" href="#home" aria-label="Serhii Kalinin QA Portfolio home">
+      <img class="brand-mark" src="assets/profile.jpg" alt="Serhii Kalinin">
+      <span class="brand-copy"><strong>Serhii Kalinin</strong><small>QA Portfolio</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav id="primary-nav" class="nav" aria-label="Main navigation">
+      <a class="selected" href="#manual-testing" aria-current="location">Manual Testing</a>
+      <a href="#api-testing">API Testing</a>
+      <a href="#ui-automation">UI Automation</a>
+    </nav>
+    <a class="github-link" href="https://github.com/SerhiiKalinin" target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9A11.1 11.1 0 0 0 8.5 22.5c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.97 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.97.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+      <span>GitHub</span><span class="external" aria-hidden="true">↗</span>
+    </a>
+  </header>
+  <main id="main" class="page" >
+    <section class="intro" id="portfolio" aria-labelledby="page-title">
+      <h1 id="page-title">Portfolio</h1>
+      <p>Real QA examples that demonstrate my experience in API testing, manual testing, and test automation with WebdriverIO. All examples are based on a web application I developed specifically for this portfolio to demonstrate my QA skills in a practical, real-world context.</p>
+    </section>
+    <div class="project-list">
+      <article class="project-card manual" id="manual-testing" aria-labelledby="manual-title">
+        <div class="project-main">
+          <div class="project-overview">
+            <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m16 12-10 12 10 12M32 12l10 12-10 12M28 7l-8 34"/></svg></div>
+            <span class="project-badge">Manual</span>
+            <h2 id="manual-title">Manual testing examples</h2>
+            <p>Manual test cases for the student registration flow in a web application. Includes step-by-step and BDD scenarios with execution videos.</p>
+            <div class="tags"><span>Test Cases</span><span>BDD</span><span>iOS</span><span>Android</span></div>
+          </div>
+          <div class="project-preview phone-preview" aria-label="Illustrative student registration test on mobile">
+            <div class="phone"><div class="phone-notch"></div><div class="phone-status">9:41 <span>••• ▰</span></div><div class="phone-screen"><b>Create Account</b><span class="field">Email</span><span class="field">Password</span><span class="phone-button">Begin the journey</span></div></div>
+            <div class="phone"><div class="phone-notch"></div><div class="phone-status">9:41 <span>••• ▰</span></div><div class="phone-screen message-screen"><span class="info-icon">i</span><p>The email is already registered. Redirecting you to login...</p></div></div>
+          </div>
+          <button class="project-action" type="button" aria-expanded="false" aria-controls="manual-details"><span>View Details</span><b aria-hidden="true">↓</b></button>
+        </div>
+        <section class="details-panel" id="manual-details" hidden aria-label="Manual testing details">
+          <h3>Registration flow test examples</h3>
+          <div class="detail-grid">
+            <div><h4>Coverage</h4><p>Student registration on web and mobile, including valid submissions, required fields, and duplicate email handling.</p></div>
+            <div><h4>Test artifacts</h4><p>Step-by-step test cases and BDD scenarios, with execution videos to show the observed behavior.</p></div>
+            <div><h4>Testing focus</h4><p>Form validation, user feedback, and the transition from account creation to sign-in.</p></div>
+          </div>
+        </section>
+      </article>
+      <article class="project-card api" id="api-testing" aria-labelledby="api-title">
+        <div class="project-main">
+          <div class="project-overview">
+            <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 11H12a4 4 0 0 0-4 4v5a4 4 0 0 1-4 4 4 4 0 0 1 4 4v5a4 4 0 0 0 4 4h5M31 11h5a4 4 0 0 1 4 4v5a4 4 0 0 0 4 4 4 4 0 0 0-4 4v5a4 4 0 0 1-4 4h-5"/></svg></div>
+            <span class="project-badge">API</span>
+            <h2 id="api-title">API testing examples</h2>
+            <p>API testing of a Philosophy Platform. Postman collection, schema validation, test data, Newman execution and Allure report.</p>
+            <div class="tags"><span>Postman</span><span>JavaScript</span><span>Newman</span><span>Allure</span></div>
+          </div>
+          <div class="project-preview allure-preview" aria-label="Example Allure test report: 36 tests passed">
+            <div class="allure-head"><span class="allure-mark" aria-hidden="true"></span><strong>Allure Report</strong></div>
+            <div class="allure-content"><div class="metric"><b>36</b><span>tests</span></div><div class="metric success"><b>36</b><span>passed</span></div><div class="metric failed"><b>0</b><span>failed</span></div><div class="donut"><span>100%</span></div></div>
+          </div>
+          <button class="project-action" type="button" aria-expanded="false" aria-controls="api-details"><span>View Details</span><b aria-hidden="true">↓</b></button>
+        </div>
+        <section class="details-panel" id="api-details" hidden aria-label="API testing details">
+          <h3>Philosophy Platform API examples</h3>
+          <div class="detail-grid">
+            <div><h4>Collection</h4><p>Postman requests organized around the platform API, with reusable test data and response checks.</p></div>
+            <div><h4>Validation</h4><p>Check response status and schema, including expected fields and data types.</p></div>
+            <div><h4>Execution & reporting</h4><p>Run the collection with Newman and publish the results as an Allure report.</p></div>
+          </div>
+        </section>
+      </article>
+      <article class="project-card automation" id="ui-automation" aria-labelledby="automation-title">
+        <div class="project-main">
+          <div class="project-overview">
+            <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m8 10 15 14L8 38M28 38h13"/></svg></div>
+            <span class="project-badge">WDIO</span>
+            <h2 id="automation-title">Automation testing examples</h2>
+            <p>Automated UI tests with WebdriverIO. Project setup, Page Object Model, TypeScript, Allure reporting and CI integration (Jenkins).</p>
+            <div class="tags"><span>WebdriverIO</span><span>TypeScript</span><span>Allure</span><span>Jenkins</span></div>
+          </div>
+          <div class="project-preview code-preview" aria-label="Example WebdriverIO registration test code">
+            <div class="code-head"><i></i><i></i><i></i><span>registration.e2e.ts</span></div>
+            <pre><span class="line">1</span> it(<b>'should register a new student'</b>, async () =&gt; {
+<span class="line">2</span>   <em>await</em> RegistrationPage.open();
+<span class="line">3</span>   <em>await</em> RegistrationPage.register(user);
+<span class="line">4</span>   <em>await</em> expect(OverviewPage.title()).toBeVisible();
+<span class="line">5</span> });</pre>
+          </div>
+          <button class="project-action" type="button" aria-expanded="false" aria-controls="automation-details"><span>View Details</span><b aria-hidden="true">↓</b></button>
+        </div>
+        <section class="details-panel" id="automation-details" hidden aria-label="Automation testing details">
+          <h3>WebdriverIO UI automation examples</h3>
+          <div class="detail-grid">
+            <div><h4>Example flow</h4><p>Automate student registration and verify that the expected overview appears after successful submission.</p></div>
+            <div><h4>Project structure</h4><p>Use TypeScript and the Page Object Model to keep page interactions and test scenarios organized.</p></div>
+            <div><h4>Feedback</h4><p>Generate Allure reports and connect test execution with Jenkins CI.</p></div>
+          </div>
+        </section>
+      </article>
+    </div>
+    <div class="page-foot"><span>Selected quality engineering work</span><span>KYIV, UKRAINE <i>·</i> OPEN TO REMOTE</span></div>
+  </main>
+  <footer class="footer" id="about"><span>© 2026 Serhii Kalinin</span><span id="resume">QA Portfolio</span><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
