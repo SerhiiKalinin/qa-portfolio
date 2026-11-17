@@ -46,7 +46,39 @@ document.querySelectorAll('.project-action').forEach((button) => {
     card.classList.toggle('expanded', !expanded);
     panel.hidden = expanded;
     button.querySelector('span').textContent = expanded ? 'View Details' : 'Hide Details';
-    button.querySelector('b').textContent = expanded ? '↓' : '↑';
+
+    requestAnimationFrame(() => {
+      const stickyHeader = document.querySelector('.topbar');
+      const scrollTarget = expanded ? card : button;
+      const top = scrollTarget.getBoundingClientRect().top + window.scrollY - stickyHeader.offsetHeight - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    });
+  });
+});
+
+function setTabSelection(tab, tabs) {
+  tabs.forEach((item) => {
+    const selected = item === tab;
+    item.classList.toggle('is-active', selected);
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    const panel = document.getElementById(item.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !selected;
+  });
+}
+
+document.querySelectorAll('.manual-tabs, .example-tabs').forEach((tabList) => {
+  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => setTabSelection(tab, tabs));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+        : (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[nextIndex].focus();
+      setTabSelection(tabs[nextIndex], tabs);
+    });
   });
 });
 
