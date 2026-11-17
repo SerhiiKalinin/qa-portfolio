@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,32 +39,106 @@
       <article class="project-card manual" id="manual-testing" aria-labelledby="manual-title">
         <div class="project-main">
           <div class="project-overview">
-            <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m16 12-10 12 10 12M32 12l10 12-10 12M28 7l-8 34"/></svg></div>
-            <span class="project-badge">Manual</span>
             <h2 id="manual-title">Manual testing examples</h2>
-            <p>Manual test cases for the student registration flow in a web application. Includes step-by-step and BDD scenarios with execution videos.</p>
-            <div class="tags"><span>Test Cases</span><span>BDD</span><span>iOS</span><span>Android</span></div>
+            <p>Manual test cases for the registration flow in a web application, including step-by-step test cases, BDD scenarios, cross-browser testing, execution videos, and examples of bug reports.</p>
+            <div class="tags"><span>Test Cases</span><span>BDD</span><span>Cross-browser</span><span>Defect Reporting</span><span>iOS</span><span>Android</span></div>
           </div>
           <div class="project-preview phone-preview" aria-label="Illustrative student registration test on mobile">
             <div class="phone"><div class="phone-notch"></div><div class="phone-status">9:41 <span>••• ▰</span></div><div class="phone-screen"><b>Create Account</b><span class="field">Email</span><span class="field">Password</span><span class="phone-button">Begin the journey</span></div></div>
             <div class="phone"><div class="phone-notch"></div><div class="phone-status">9:41 <span>••• ▰</span></div><div class="phone-screen message-screen"><span class="info-icon">i</span><p>The email is already registered. Redirecting you to login...</p></div></div>
           </div>
-          <button class="project-action" type="button" aria-expanded="false" aria-controls="manual-details"><span>View Details</span><b aria-hidden="true">↓</b></button>
+          <button class="project-action" type="button" aria-expanded="false" aria-controls="manual-details"><span>View Details</span></button>
         </div>
         <section class="details-panel" id="manual-details" hidden aria-label="Manual testing details">
-          <h3>Registration flow test examples</h3>
-          <div class="detail-grid">
-            <div><h4>Coverage</h4><p>Student registration on web and mobile, including valid submissions, required fields, and duplicate email handling.</p></div>
-            <div><h4>Test artifacts</h4><p>Step-by-step test cases and BDD scenarios, with execution videos to show the observed behavior.</p></div>
-            <div><h4>Testing focus</h4><p>Form validation, user feedback, and the transition from account creation to sign-in.</p></div>
+          <div class="manual-tabs" role="tablist" aria-label="Manual testing example types">
+            <button type="button" class="manual-tab is-active" id="manual-tab-cases" role="tab" aria-selected="true" aria-controls="manual-panel-cases">Test Cases Examples</button>
+            <button type="button" class="manual-tab" id="manual-tab-bugs" role="tab" aria-selected="false" aria-controls="manual-panel-bugs" tabindex="-1">Bug Reports Examples</button>
+          </div>
+          <div class="manual-tab-panel" id="manual-panel-cases" role="tabpanel" aria-labelledby="manual-tab-cases">
+            <h3>Student registration test examples</h3>
+            <article class="manual-example">
+              <header class="manual-example-heading"><span class="case-id">UI-01</span><h4>Guest user can successfully register as a student<span class="platform-label">iPhone - IOS</span></h4></header>
+              <div class="example-tabs" role="tablist" aria-label="UI-01 example format">
+                <button type="button" class="example-tab is-active" role="tab" aria-selected="true" aria-controls="ui01-case">Test Case</button>
+                <button type="button" class="example-tab" role="tab" aria-selected="false" aria-controls="ui01-video" tabindex="-1">Execution Video</button>
+              </div>
+              <div id="ui01-case" class="example-panel" role="tabpanel">
+                <div class="table-scroll"><table class="steps-table"><thead><tr><th scope="col">#</th><th scope="col">Action</th><th scope="col">Expected Result</th></tr></thead><tbody>
+                  <tr><th scope="row">1</th><td>Navigate to the homepage.</td><td>The homepage is displayed. The “Your email address” field is visible, with “Become a student and discover the truth” below it.</td></tr>
+                  <tr><th scope="row">2</th><td>Click the email field.</td><td>The intro text disappears and the field receives focus with focused styling. Password and Confirm password fields and the “Begin the journey” button appear.</td></tr>
+                  <tr><th scope="row">3</th><td>Enter a valid email, a password of at least 12 characters, and the matching confirmation.</td><td>The entered email is shown, and both password values are masked.</td></tr>
+                  <tr><th scope="row">4</th><td>Click “Begin the journey”.</td><td>The form is replaced by a success screen with a rotating platform loading icon and the messages “Welcome to Philosophy Platform”, “Your student account has been created successfully”, and “Taking you to your overview”.</td></tr>
+                  <tr><th scope="row">5</th><td>Wait 5 seconds.</td><td>The user is redirected to <code>/overview</code>.</td></tr>
+                </tbody></table></div>
+              </div>
+              <div id="ui01-video" class="example-panel" role="tabpanel" hidden><video controls preload="metadata" playsinline aria-label="iOS recording of successful student registration"><source src="assets/manual-videos/registration-ios.mp4" type="video/mp4">Your browser does not support embedded video.</video><p class="video-caption">Successful student registration · iOS</p></div>
+            </article>
+            <article class="manual-example">
+              <header class="manual-example-heading"><span class="case-id">UI-02</span><h4>Guest registering with an existing email is redirected to login<span class="platform-label">Android - Chrome</span></h4></header>
+              <div class="example-tabs" role="tablist" aria-label="UI-02 example format">
+                <button type="button" class="example-tab is-active" role="tab" aria-selected="true" aria-controls="ui02-case">Test Case</button>
+                <button type="button" class="example-tab" role="tab" aria-selected="false" aria-controls="ui02-video" tabindex="-1">Execution Video</button>
+              </div>
+              <div id="ui02-case" class="example-panel gherkin-panel" role="tabpanel">
+                <section class="gherkin-section given" aria-label="Given conditions">
+                  <p><b>GIVEN</b><span>the guest is on the homepage</span></p>
+                  <p><b>AND</b><span>already has an account registered with the email they intend to use</span></p>
+                </section>
+                <section class="gherkin-section when" aria-label="When actions">
+                  <p><b>WHEN</b><span>they click the email field</span></p>
+                  <p><b>AND</b><span>enter their registered email address</span></p>
+                  <p><b>AND</b><span>enter a password and the same password in the confirmation field</span></p>
+                  <p><b>AND</b><span>click “Begin the journey”</span></p>
+                </section>
+                <section class="gherkin-section then" aria-label="Then expected outcomes">
+                  <p><b>THEN</b><span>an informational message appears below the email field</span></p>
+                  <p><b>AND</b><span>the message reads “The email is already registered. Redirecting you to login…”</span></p>
+                  <p><b>AND</b><span>they are redirected to <code>/login</code> within 5 seconds</span></p>
+                  <p><b>AND</b><span>the login email field is prefilled with the entered address</span></p>
+                </section>
+              </div>
+              <div id="ui02-video" class="example-panel" role="tabpanel" hidden><video controls preload="metadata" playsinline aria-label="Android recording of existing email registration redirect"><source src="assets/manual-videos/duplicate-email-android.mp4" type="video/mp4">Your browser does not support embedded video.</video><p class="video-caption">Existing email redirects to login · Android</p></div>
+            </article>
+          </div>
+          <div class="manual-tab-panel" id="manual-panel-bugs" role="tabpanel" aria-labelledby="manual-tab-bugs" hidden>
+            <h3>Reported defects examples</h3>
+            <article class="manual-example bug-example"><header class="manual-example-heading"><span class="case-id">PP-54</span><h4>[FE] Admin dashboard: success message reappears after page refresh.</h4></header>
+              <p class="bug-summary">The success message is displayed correctly after saving the data, but reappears when the Admin refreshes the page. Issue reproduced for all tabs on the dashboard page (Users, Schools, Posts).</p>
+              <h5>Steps to reproduce</h5><ol class="bug-steps"><li>Log in as an Admin user.</li><li>Go to <code>/dashboard/user/24</code>.</li><li>Change the value of the name.</li><li>Click the “save user” button.</li><li>Wait for the success message to appear on the users list.</li><li>Wait for the success message to disappear.</li><li>Refresh the page.</li></ol>
+              <div class="bug-results"><div><h5>Expected result</h5><p>No success message should be raised.</p></div><div><h5>Actual result</h5><p>Success message reappears after page refresh.</p></div></div>
+              <video controls preload="metadata" playsinline aria-label="PP-54 screencast showing success toast reappearing after refresh"><source src="assets/manual-videos/pp-54-toast-after-refresh.mp4" type="video/mp4">Your browser does not support embedded video.</video><p class="video-caption">PP-54 screencast</p>
+            </article>
+            <article class="manual-example bug-example"><header class="manual-example-heading"><span class="case-id">PP-58</span><h4>[BE][auth/account]: PATCH request fails when updating password without name</h4></header>
+              <p class="bug-summary">User should be able to update their password on the Settings page without providing a name, but “The name field is required” error appears.</p>
+              <h5>Steps to reproduce</h5><ol class="bug-steps"><li>Go to <code>&lt;domain&gt;/login</code>.</li><li>Log in as any user using the login request below.</li></ol>
+              <pre class="request-code"><code>curl --location 'http://127.0.0.1:8000/api/v1/auth/login' \\
+--header 'Content-Type: application/json' \\
+--data-raw '{
+  "email": "&lt;your_email&gt;",
+  "password": "&lt;your_password&gt;"
+}'</code></pre>
+              <ol class="bug-steps" start="3"><li>Get the <code>access_token</code> value in the response.</li><li>Patch the user's password with a new password, also using the access token from the previous step.</li></ol>
+              <pre class="request-code"><code>curl --location --request PATCH 'http://127.0.0.1:8000/api/v1/auth/account' \\
+--header 'Content-Type: application/json' \\
+--header 'Authorization: Bearer &lt;your_access_token&gt;' \\
+--data '{
+  "password": "&lt;your_new_password&gt;",
+  "password_confirmation": "&lt;your_new_password&gt;"
+}'</code></pre>
+              <div class="bug-results"><div><h5>Expected result</h5><p><code>200</code>; password updated.</p></div><div><h5>Actual result</h5><p><code>422</code></p></div></div>
+              <pre class="request-code error-response"><code>{
+  "message": "The name field is required.",
+  "errors": {
+    "name": ["The name field is required."]
+  }
+}</code></pre>
+            </article>
           </div>
         </section>
       </article>
       <article class="project-card api" id="api-testing" aria-labelledby="api-title">
         <div class="project-main">
           <div class="project-overview">
-            <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 11H12a4 4 0 0 0-4 4v5a4 4 0 0 1-4 4 4 4 0 0 1 4 4v5a4 4 0 0 0 4 4h5M31 11h5a4 4 0 0 1 4 4v5a4 4 0 0 0 4 4 4 4 0 0 0-4 4v5a4 4 0 0 1-4 4h-5"/></svg></div>
-            <span class="project-badge">API</span>
             <h2 id="api-title">API testing examples</h2>
             <p>API testing of a Philosophy Platform. Postman collection, schema validation, test data, Newman execution and Allure report.</p>
             <div class="tags"><span>Postman</span><span>JavaScript</span><span>Newman</span><span>Allure</span></div>
@@ -73,7 +147,7 @@
             <div class="allure-head"><span class="allure-mark" aria-hidden="true"></span><strong>Allure Report</strong></div>
             <div class="allure-content"><div class="metric"><b>36</b><span>tests</span></div><div class="metric success"><b>36</b><span>passed</span></div><div class="metric failed"><b>0</b><span>failed</span></div><div class="donut"><span>100%</span></div></div>
           </div>
-          <button class="project-action" type="button" aria-expanded="false" aria-controls="api-details"><span>View Details</span><b aria-hidden="true">↓</b></button>
+          <button class="project-action" type="button" aria-expanded="false" aria-controls="api-details"><span>View Details</span></button>
         </div>
         <section class="details-panel" id="api-details" hidden aria-label="API testing details">
           <h3>Philosophy Platform API examples</h3>
@@ -87,8 +161,6 @@
       <article class="project-card automation" id="ui-automation" aria-labelledby="automation-title">
         <div class="project-main">
           <div class="project-overview">
-            <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m8 10 15 14L8 38M28 38h13"/></svg></div>
-            <span class="project-badge">WDIO</span>
             <h2 id="automation-title">Automation testing examples</h2>
             <p>Automated UI tests with WebdriverIO. Project setup, Page Object Model, TypeScript, Allure reporting and CI integration (Jenkins).</p>
             <div class="tags"><span>WebdriverIO</span><span>TypeScript</span><span>Allure</span><span>Jenkins</span></div>
@@ -101,7 +173,7 @@
 <span class="line">4</span>   <em>await</em> expect(OverviewPage.title()).toBeVisible();
 <span class="line">5</span> });</pre>
           </div>
-          <button class="project-action" type="button" aria-expanded="false" aria-controls="automation-details"><span>View Details</span><b aria-hidden="true">↓</b></button>
+          <button class="project-action" type="button" aria-expanded="false" aria-controls="automation-details"><span>View Details</span></button>
         </div>
         <section class="details-panel" id="automation-details" hidden aria-label="Automation testing details">
           <h3>WebdriverIO UI automation examples</h3>
