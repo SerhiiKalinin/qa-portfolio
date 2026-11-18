@@ -1,0 +1,12 @@
+{
+    "Content-Type": "application/json",
+    "Authorization": "Bearer 69|QznIYuGPaQroKHXl6wqf8cczZEFfaJyNOv722saA244832fa",
+    "User-Agent": "PostmanRuntime/7.39.1",
+    "Accept": "*/*",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "71dc91ac-ba13-412c-8f57-51bec7a60785",
+    "Host": "192.168.0.216:8000",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Connection": "keep-alive",
+    "Content-Length": "118"
+}

@@ -1,0 +1,10 @@
+{
+    "Authorization": "Bearer 70|qgGb3v9byNOwROa60p333WqTz3efEjwIsTehlrlJ1beab93b",
+    "User-Agent": "PostmanRuntime/7.39.1",
+    "Accept": "*/*",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "4082cefa-b9f6-438b-8bf5-a11e79066f3a",
+    "Host": "192.168.0.216:8000",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Connection": "keep-alive"
+}

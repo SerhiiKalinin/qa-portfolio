@@ -1,0 +1,1 @@
+{"message":"The password field must be at least 12 characters.","errors":{"password":["The password field must be at least 12 characters."]}}

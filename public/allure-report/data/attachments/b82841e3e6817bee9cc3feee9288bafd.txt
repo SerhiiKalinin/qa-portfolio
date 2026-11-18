@@ -1,0 +1,5 @@
+{
+  "name": "updatedPassword",
+  "password": "{{updatedPassword}}",
+  "password_confirmation": "{{updatedPassword}}"
+}
