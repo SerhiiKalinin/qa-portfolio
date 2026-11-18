@@ -1,0 +1,1 @@
+{"data":{"id":87,"name":"Miss Gayle Beahan","email":"1794318214471student@example.com","role":"student","philosopherId":null,"avatar_path":null}}

@@ -1,0 +1,324 @@
+{
+    "message": "You do not have permission to access this resource.",
+    "exception": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+    "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "line": 1440,
+    "trace": [
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php",
+            "line": 67,
+            "function": "abort",
+            "class": "Illuminate\\Foundation\\Application",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php",
+            "line": 104,
+            "function": "abort"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/app/Http/Middleware/EnsureUserHasRole.php",
+            "line": 13,
+            "function": "abort_unless"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "App\\Http\\Middleware\\EnsureUserHasRole",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php",
+            "line": 50,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php",
+            "line": 63,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Auth\\Middleware\\Authenticate",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/sanctum/src/Http/Middleware/EnsureFrontendRequestsAreStateful.php",
+            "line": 26,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "{closure:Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful::handle():25}",
+            "class": "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 137,
+            "function": "{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/sanctum/src/Http/Middleware/EnsureFrontendRequestsAreStateful.php",
+            "line": 25,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Laravel\\Sanctum\\Http\\Middleware\\EnsureFrontendRequestsAreStateful",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/app/Http/Middleware/ForceApiJsonResponse.php",
+            "line": 15,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "App\\Http\\Middleware\\ForceApiJsonResponse",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 137,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 821,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 800,
+            "function": "runRouteWithinStack",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 764,
+            "function": "runRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 753,
+            "function": "dispatchToRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 200,
+            "function": "dispatch",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():197}",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+            "line": 21,
+            "function": "{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
+            "line": 31,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+            "line": 21,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
+            "line": 51,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
+            "line": 27,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\ValidatePostSize",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
+            "line": 109,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
+            "line": 74,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\HandleCors",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
+            "line": 58,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\TrustProxies",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
+            "line": 22,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+            "line": 26,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\ValidatePathEncoding",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 137,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 175,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 144,
+            "function": "sendRequestThroughRouter",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+            "line": 1220,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/public/index.php",
+            "line": 20,
+            "function": "handleRequest",
+            "class": "Illuminate\\Foundation\\Application",
+            "type": "->"
+        },
+        {
+            "file": "/Users/serhiikalinin/Documents/Codex/2026-10-02/referenced-chatgpt-conversation-this-is-an/philosophy-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+            "line": 23,
+            "function": "require_once"
+        }
+    ]
+}
