@@ -1,0 +1,4 @@
+{
+  "email": "w1796132840390student@example.com",
+  "password": "passDefault1!"
+}

@@ -1,0 +1,85 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 201", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("User id is set", function () {
+    var jsonData = pm.response.json();
+    let id = jsonData?.data?.id;
+    pm.expect(id).to.be.greaterThan(0);
+    pm.collectionVariables.set("userId", id)
+});
+
+pm.test("philosopherId is null", function () {
+    var jsonData = pm.response.json();
+    let id = jsonData?.data?.philosopherId;
+    pm.expect(id).to.be.null;
+});
+
+pm.test("Email matches the email added as email parameter", function () {
+    var jsonData = pm.response.json();
+    let emailReceived = jsonData?.data?.email;
+    let email = pm.collectionVariables.get("userEmail");
+    pm.expect(emailReceived).to.eql(email);
+});
+
+pm.test("Name matches the name added as name parameter", function () {
+    var jsonData = pm.response.json();
+    let nameReceived = jsonData?.data?.name;
+    let name = pm.collectionVariables.get("userName");
+    pm.expect(nameReceived).to.eql(name);
+});
+
+pm.test("Role of the user is student", function () {
+    var jsonData = pm.response.json();
+    let role = jsonData?.data?.role;
+    pm.expect(role).to.eql("student");
+});
+
+const schema = {
+    type: "object",
+    required: ["message", "data"],
+    properties: {
+        message: {
+            type: "string"
+        },
+        data: {
+            type: "object",
+            required: [
+                "id",
+                "name",
+                "email",
+                "role",
+                "philosopherId",
+                "avatar_path"
+            ],
+            properties: {
+                id: {
+                    type: "integer"
+                },
+                name: {
+                    type: "string"
+                },
+                email: {
+                    type: "string"
+                },
+                role: {
+                    type: "string"
+                },
+                philosopherId: {
+                    type: ["integer", "null"]
+                },
+                avatar_path: {
+                    type: ["string", "null"]
+                }
+            }
+        }
+    }
+};
+
+pm.test("Response matches JSON Schema", function () {
+    pm.response.to.have.jsonSchema(schema);
+});

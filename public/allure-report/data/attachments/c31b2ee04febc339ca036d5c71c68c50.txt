@@ -1,0 +1,181 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("List of posts is not empty", function () {
+    const jsonData = pm.response.json();
+    pm.expect(jsonData.data).to.be.an("array").that.is.not.empty;
+});
+
+const perPage = pm.collectionVariables.get("perPage");
+pm.test(`List of posts consists of ${perPage} entities`, function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData?.to).to.eql(perPage);
+});
+
+let schoolsWithPosts = [];
+pm.test("Unique school IDs of philosophers with posts are retrieved", function () {
+    var jsonData = pm.response.json();
+    schoolsWithPosts = [...new Set(jsonData.data.flatMap(post => post.philosopher.schools.map(school => school.id)))];
+    pm.expect(schoolsWithPosts).to.be.an("array").that.is.not.empty;
+    pm.collectionVariables.set("schoolsWithPosts", schoolsWithPosts);
+});
+
+const schema = {
+    type: "object",
+    required: ["current_page", "data"],
+    properties: {
+        current_page: {
+            type: "integer",
+            minimum: 1
+        },
+        data: {
+            type: "array",
+            items: {
+                type: "object",
+                required: [
+                    "id",
+                    "content",
+                    "status",
+                    "published_at",
+                    "philosopherId",
+                    "philosopher"
+                ],
+                properties: {
+                    id: { type: "integer" },
+                    content: { type: "string" },
+                    image_path: {
+                        type: ["string", "null"]
+                    },
+                    status: {
+                        type: "string",
+                        enum: ["published", "draft"]
+                    },
+                    published_at: {
+                        type: ["string", "null"],
+                        format: "date-time"
+                    },
+                    created_at: {
+                        type: "string",
+                        format: "date-time"
+                    },
+                    updated_at: {
+                        type: "string",
+                        format: "date-time"
+                    },
+                    deleted_at: {
+                        type: ["string", "null"]
+                    },
+                    image_url: {
+                        type: ["string", "null"]
+                    },
+                    philosopherId: {
+                        type: "integer"
+                    },
+                    philosopher: {
+                        type: "object",
+                        required: [
+                            "id",
+                            "name",
+                            "slug",
+                            "short_bio",
+                            "biography",
+                            "schools"
+                        ],
+                        properties: {
+                            id: { type: "integer" },
+                            name: { type: "string" },
+                            slug: { type: "string" },
+                            short_bio: { type: "string" },
+                            biography: { type: "string" },
+                            image_path: {
+                                type: ["string", "null"]
+                            },
+                            avatar_path: {
+                                type: ["string", "null"]
+                            },
+                            created_at: {
+                                type: "string",
+                                format: "date-time"
+                            },
+                            updated_at: {
+                                type: "string",
+                                format: "date-time"
+                            },
+                            deleted_at: {
+                                type: ["string", "null"]
+                            },
+                            schools: {
+                                type: "array",
+                                items: {
+                                    type: "object",
+                                    required: [
+                                        "id",
+                                        "name",
+                                        "slug",
+                                        "short_description",
+                                        "description"
+                                    ],
+                                    properties: {
+                                        id: {
+                                            type: "integer"
+                                        },
+                                        name: {
+                                            type: "string"
+                                        },
+                                        slug: {
+                                            type: "string"
+                                        },
+                                        short_description: {
+                                            type: "string"
+                                        },
+                                        description: {
+                                            type: "string"
+                                        },
+                                        image_path: {
+                                            type: ["string", "null"]
+                                        },
+                                        created_at: {
+                                            type: "string",
+                                            format: "date-time"
+                                        },
+                                        updated_at: {
+                                            type: "string",
+                                            format: "date-time"
+                                        },
+                                        deleted_at: {
+                                            type: ["string", "null"]
+                                        },
+                                        pivot: {
+                                            type: "object",
+                                            properties: {
+                                                philosopher_id: {
+                                                    type: "integer"
+                                                },
+                                                school_id: {
+                                                    type: "integer"
+                                                },
+                                                created_at: {
+                                                    type: "string",
+                                                    format: "date-time"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+};
+
+pm.test("Response matches JSON Schema", function () {
+    pm.response.to.have.jsonSchema(schema);
+});

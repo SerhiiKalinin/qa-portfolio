@@ -1,6 +1,0 @@
-{
-  "name": "Jimmy Koelpin",
-  "email": "1794318212743student@example.com",
-  "password": "passDefault",
-  "password_confirmation": "passDefault"
-}

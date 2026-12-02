@@ -1,0 +1,122 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Schools list schema is valid", function () {
+    const response = pm.response.json();
+
+    const schema = {
+        type: "object",
+        required: [
+            "current_page",
+            "data",
+            "first_page_url",
+            "from",
+            "last_page",
+            "last_page_url",
+            "links",
+            "path",
+            "per_page",
+            "to",
+            "total"
+        ],
+        properties: {
+            current_page: { type: "integer" },
+            data: {
+                type: "array",
+                items: {
+                    type: "object",
+                    required: [
+                        "id",
+                        "name",
+                        "slug",
+                        "short_description",
+                        "description",
+                        "image_path",
+                        "created_at",
+                        "updated_at",
+                        "deleted_at",
+                        "philosophers_count",
+                        "posts_count",
+                        "latest_post_image_path",
+                        "philosophers"
+                    ],
+                    properties: {
+                        id: { type: "integer" },
+                        name: { type: "string" },
+                        slug: { type: "string" },
+                        short_description: {
+                            type: ["string", "null"]
+                        },
+                        description: {
+                            type: ["string", "null"]
+                        },
+                        image_path: {
+                            type: ["string", "null"]
+                        },
+                        created_at: {
+                            type: "string",
+                            format: "date-time"
+                        },
+                        updated_at: {
+                            type: "string",
+                            format: "date-time"
+                        },
+                        deleted_at: {
+                            type: ["string", "null"],
+                            format: "date-time"
+                        },
+                        philosophers_count: { type: "integer" },
+                        posts_count: { type: "integer" },
+                        latest_post_image_path: {
+                            type: ["string", "null"]
+                        },
+                        philosophers: { type: "array" }
+                    }
+                }
+            },
+            first_page_url: { type: "string" },
+            from: { type: ["integer", "null"] },
+            last_page: { type: "integer" },
+            last_page_url: { type: "string" },
+            links: {
+                type: "array",
+                items: {
+                    type: "object",
+                    required: ["url", "label", "active"],
+                    properties: {
+                        url: { type: ["string", "null"] },
+                        label: { type: "string" },
+                        page: { type: ["integer", "null"] },
+                        active: { type: "boolean" }
+                    }
+                }
+            },
+            next_page_url: { type: ["string", "null"] },
+            path: { type: "string" },
+            per_page: { type: "integer" },
+            prev_page_url: { type: ["string", "null"] },
+            to: { type: ["integer", "null"] },
+            total: { type: "integer" }
+        }
+    };
+
+    pm.response.to.have.jsonSchema(schema);
+});
+
+
+pm.test("Save random school ID and name", function () {
+    const response = pm.response.json();
+    const schools = response.data;
+    pm.expect(schools).to.be.an("array").that.is.not.empty;
+    const randomIndex = Math.floor(Math.random() * schools.length);
+    const school = schools[randomIndex];
+    pm.expect(school.id).to.be.a("number");
+    pm.expect(school.name).to.be.a("string").that.is.not.empty;
+    pm.collectionVariables.set("schoolId", school.id);
+    pm.collectionVariables.set("schoolName", school.name);
+});

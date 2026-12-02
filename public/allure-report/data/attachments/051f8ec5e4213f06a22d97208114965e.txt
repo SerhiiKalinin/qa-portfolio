@@ -1,0 +1,12 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 403", function () {
+    pm.response.to.have.status(403);
+});
+
+pm.test("User with 'student' role is unable to see the list of other users", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.message).to.eql("You do not have permission to access this resource.");
+});

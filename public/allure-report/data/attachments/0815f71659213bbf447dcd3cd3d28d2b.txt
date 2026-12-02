@@ -1,0 +1,3 @@
+const timestamp = Date.now();
+const userEmail = `${timestamp}student@example.com`;
+pm.variables.set("userEmail", userEmail);

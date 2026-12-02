@@ -1,0 +1,17 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+let philosopherName = pm.collectionVariables.get("philosopherName");
+pm.test(`All filtered posts belong to the philosopher ${philosopherName}`, function () {
+    const jsonData = pm.response.json();
+    const philosopherId = Number(pm.variables.get("philosopherId"));
+    pm.expect(jsonData.data).to.be.an("array").that.is.not.empty;
+    jsonData.data.forEach(post => {
+        pm.expect(post.philosopherId,`Post ID ${post.id} does not belong to philosopher ID ${philosopherId}`).to.eql(philosopherId);
+    });
+});

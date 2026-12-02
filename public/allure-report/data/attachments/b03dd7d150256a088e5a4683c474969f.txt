@@ -1,0 +1,13 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("List of posts is empty", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData?.data).to.eql([]);
+    pm.expect(jsonData?.total).to.eql(0);
+});

@@ -71,13 +71,15 @@
       :root:not([data-theme="dark"]) .report-back-to-list { color: #4d7c0f; }
       :root:not([data-theme="dark"]) .report-back-to-list:hover { color: #3f6212; }
       .report-home-hidden { display: none !important; }
+      .rSSOw0a2:has([data-testid="metadata-item"]) { display: none !important; }
+      .y3b2nNS8 .styles_dropdownIcon__QbL-e { display: none !important; }
     </style>
 <link rel="preload" href="pt-root-ui_vf.woff" as="font" type="font/woff" crossorigin />
 <link rel="preload" href="JetBrainsMono_vf.woff2" as="font" type="font/woff" crossorigin />
 <link rel="preload" href="pt-root-ui_vf.woff2" as="font" type="font/woff" crossorigin />
 <link rel="preload" href="JetBrainsMono_vf.woff" as="font" type="font/woff" crossorigin />
     <script>
-      window.allureReportOptions = {"id":"awesome","reportName":"Allure Report","logo":"","theme":"auto","reportLanguage":"en","createdAt":1794318235968,"reportUuid":"79c09b33-e2cb-4ff2-b397-515f4b9f42d4","groupBy":[],"cacheKey":"1794318235968","ci":{"type":"jenkins","detected":true,"repoName":"","jobUid":"Philosophy-API-Tests","jobUrl":"http://localhost:8080/job/Philosophy-API-Tests/","jobName":"Philosophy-API-Tests","jobRunUid":"5","jobRunUrl":"http://localhost:8080/job/Philosophy-API-Tests/5/","jobRunName":"#5","jobRunBranch":"","pullRequestUrl":"","pullRequestName":""},"executor":{"name":"Jenkins","type":"jenkins","url":"http://localhost:8080/","buildOrder":5,"buildName":"Philosophy-API-Tests #5","buildUrl":"http://localhost:8080/job/Philosophy-API-Tests/5/display/redirect","reportName":"AllureReport","reportUrl":"http://localhost:8080/job/Philosophy-API-Tests/5/allure"},"runSummary":{"start":1794318210978,"stop":1794318234944,"duration":23966},"layout":"base","allureVersion":"3.16.0","sections":["charts","timeline"],"defaultSection":""}
+      window.allureReportOptions = {"id":"awesome","reportName":"Allure Report","logo":"","theme":"auto","reportLanguage":"en","createdAt":1796132862004,"reportUuid":"1bfba2bf-1a75-4beb-8d9b-b1c2a3afddf1","groupBy":[],"cacheKey":"1796132862004","ci":{"type":"jenkins","detected":true,"repoName":"","jobUid":"Philosophy-API-Tests","jobUrl":"http://localhost:8080/job/Philosophy-API-Tests/","jobName":"Philosophy-API-Tests","jobRunUid":"6","jobRunUrl":"http://localhost:8080/job/Philosophy-API-Tests/6/","jobRunName":"#6","jobRunBranch":"","pullRequestUrl":"","pullRequestName":""},"executor":{"name":"Jenkins","type":"jenkins","url":"http://localhost:8080/","buildOrder":6,"buildName":"Philosophy-API-Tests #6","buildUrl":"http://localhost:8080/job/Philosophy-API-Tests/6/display/redirect","reportName":"AllureReport","reportUrl":"http://localhost:8080/job/Philosophy-API-Tests/6/allure"},"runSummary":{"start":1796132836927,"stop":1796132860781,"duration":23854},"layout":"base","allureVersion":"3.16.0","sections":[],"defaultSection":""}
     </script>
 </head>
 <body>
@@ -91,7 +93,8 @@
 
     <script>
       const { origin, pathname } = window.location;
-      const url = new URL(pathname, origin);
+      const reportPath = pathname.split('/allure-report/')[0] + '/allure-report/';
+      const url = new URL(reportPath, origin);
       const baseEl = document.createElement("base");
 
       baseEl.href = url.toString();
@@ -108,6 +111,9 @@
         const app = document.getElementById('app');
         if (!app) return;
         const updateReportChrome = () => {
+          app.querySelectorAll('[data-testid="nav-tab-qualityGate"], [data-testid="nav-tab-globalAttachments"], [data-testid="nav-tab-globalErrors"]')
+            .forEach((tab) => tab.remove());
+          app.querySelector('.K4Vp94XL')?.remove();
           app.querySelector('[data-testid="toggle-layout-button"]')?.remove();
           app.querySelector('input[data-testid="search-input"]')?.closest('.styles_inputWrap__96bWy')?.remove();
           app.querySelector('.CcgL6tD2')?.remove();
@@ -145,7 +151,7 @@
         gtag('config', 'G-LNDJ3J7WT0', {
           "report": "awesome",
           "allureVersion": "3.16.0",
-          "reportUuid": "79c09b33-e2cb-4ff2-b397-515f4b9f42d4",
+          "reportUuid": "1bfba2bf-1a75-4beb-8d9b-b1c2a3afddf1",
           "single_file": ""
         });
     </script>

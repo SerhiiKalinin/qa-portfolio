@@ -1,0 +1,27 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Users roles is 'student'", function () {
+    var jsonData = pm.response.json();
+    let role = jsonData?.data?.role;
+    pm.expect(role).to.eql("student");
+});
+
+let email = pm.collectionVariables.get("userEmail");
+pm.test(`Settings: email still matches '${email}'`, function () {
+    var jsonData = pm.response.json();
+    let emailReceived = jsonData?.data?.email;
+    pm.expect(emailReceived).to.eql(email);
+});
+
+let name = pm.collectionVariables.get("userNameUpdated")
+pm.test(`Users name matches updated name: "${name}"`, function () {
+    var jsonData = pm.response.json();
+    let nameReceived = jsonData?.data?.name;
+    pm.expect(nameReceived).to.eql(name);
+});

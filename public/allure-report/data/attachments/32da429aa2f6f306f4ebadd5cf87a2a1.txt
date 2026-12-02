@@ -1,0 +1,2 @@
+let userName = pm.variables.replaceIn('{{$randomFullName}}');
+pm.collectionVariables.set("userNameUpdated", userName);

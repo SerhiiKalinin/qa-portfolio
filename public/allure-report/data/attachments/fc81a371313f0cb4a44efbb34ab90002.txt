@@ -1,0 +1,159 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+let name = pm.collectionVariables.get("schoolName")
+pm.test(`School name matches the name of school taken in the list - ${name}`, function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData?.data?.name).to.eql(name);
+});
+
+pm.test("School details schema is valid", function () {
+    const schema = {
+        type: "object",
+        required: ["data", "posts"],
+        properties: {
+            data: {
+                type: "object",
+                required: [
+                    "id",
+                    "name",
+                    "slug",
+                    "short_description",
+                    "description",
+                    "image_path",
+                    "created_at",
+                    "updated_at",
+                    "deleted_at",
+                    "philosophers_count",
+                    "is_following"
+                ],
+                properties: {
+                    id: {
+                        type: "integer"
+                    },
+                    name: {
+                        type: "string"
+                    },
+                    slug: {
+                        type: "string"
+                    },
+                    short_description: {
+                        type: ["string", "null"]
+                    },
+                    description: {
+                        type: ["string", "null"]
+                    },
+                    image_path: {
+                        type: ["string", "null"]
+                    },
+                    created_at: {
+                        type: "string",
+                        format: "date-time"
+                    },
+                    updated_at: {
+                        type: "string",
+                        format: "date-time"
+                    },
+                    deleted_at: {
+                        type: ["string", "null"]
+                    },
+                    philosophers_count: {
+                        type: "integer"
+                    },
+                    is_following: {
+                        type: "boolean"
+                    }
+                }
+            },
+            posts: {
+                type: "object",
+                required: [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page",
+                    "last_page_url",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                ],
+                properties: {
+                    current_page: {
+                        type: "integer"
+                    },
+                    data: {
+                        type: "array"
+                    },
+                    first_page_url: {
+                        type: "string"
+                    },
+                    from: {
+                        type: ["integer", "null"]
+                    },
+                    last_page: {
+                        type: "integer"
+                    },
+                    last_page_url: {
+                        type: "string"
+                    },
+                    links: {
+                        type: "array",
+                        items: {
+                            type: "object",
+                            required: [
+                                "url",
+                                "label",
+                                "page",
+                                "active"
+                            ],
+                            properties: {
+                                url: {
+                                    type: ["string", "null"]
+                                },
+                                label: {
+                                    type: "string"
+                                },
+                                page: {
+                                    type: ["integer", "null"]
+                                },
+                                active: {
+                                    type: "boolean"
+                                }
+                            }
+                        }
+                    },
+                    next_page_url: {
+                        type: ["string", "null"]
+                    },
+                    path: {
+                        type: "string"
+                    },
+                    per_page: {
+                        type: "integer"
+                    },
+                    prev_page_url: {
+                        type: ["string", "null"]
+                    },
+                    to: {
+                        type: ["integer", "null"]
+                    },
+                    total: {
+                        type: "integer"
+                    }
+                }
+            }
+        }
+    };
+    const response = pm.response.json();
+    pm.expect(response).to.have.jsonSchema(schema);
+});

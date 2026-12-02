@@ -1,0 +1,6 @@
+{
+  "name": "",
+  "email": "1796132838071student@example.com",
+  "password": "passDefault1!",
+  "password_confirmation": "passDefault1!"
+}

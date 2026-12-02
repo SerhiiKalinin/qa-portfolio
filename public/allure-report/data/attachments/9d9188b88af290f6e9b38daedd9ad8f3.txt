@@ -1,0 +1,16 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("All posts belong to the selected school", function () {
+    const jsonData = pm.response.json();
+    const schoolId = Number(pm.variables.get("schoolWithPosts"));
+    jsonData.data.forEach(post => {
+        const schoolIds = post.philosopher.schools.map(school => school.id);
+        pm.expect(schoolIds, `Post ID ${post.id} does not belong to school ID ${schoolId}`).to.include(schoolId);
+    });
+});

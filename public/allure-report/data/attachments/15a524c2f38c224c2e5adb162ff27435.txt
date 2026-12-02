@@ -1,6 +1,0 @@
-{
-  "name": "Ms. Cody Corkery",
-  "email": "1794318211500student@",
-  "password": "passDefault1!",
-  "password_confirmation": "passDefault1!"
-}
