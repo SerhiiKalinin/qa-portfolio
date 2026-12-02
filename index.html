@@ -156,12 +156,12 @@
         <section class="details-panel" id="api-details" hidden aria-label="API testing details">
           <div class="allure-embed">
             <h4 class="allure-embed-title">API Collection Execution Report</h4>
-            <div class="mobile-allure" id="mobile-allure" aria-label="Mobile API test report" hidden>
+            <div class="mobile-allure" id="mobile-allure" data-report-root="/allure-report" aria-label="Mobile API test report" hidden>
               <div class="mobile-report-toolbar">
                 <span class="mobile-report-brand"><span class="allure-mark" aria-hidden="true"></span>Allure Report</span>
                 <a class="mobile-report-build" href="/allure-report/index.html" target="_blank" rel="noreferrer">Full report ↗</a>
               </div>
-              <div id="mobile-report-content" aria-live="polite"><p class="mobile-report-loading">Loading test results…</p></div>
+              <div class="mobile-report-content" id="mobile-report-content" aria-live="polite"><p class="mobile-report-loading">Loading test results…</p></div>
             </div>
             <iframe src="/allure-report/index.html" title="Interactive Allure API test report" loading="lazy"></iframe>
           </div>
@@ -173,6 +173,10 @@
             <h2 id="automation-title">Automation testing examples</h2>
             <p>Automated UI tests with WebdriverIO. Project setup, Page Object Model, TypeScript, Allure reporting and CI integration (Jenkins).</p>
             <div class="tags"><span>WebdriverIO</span><span>TypeScript</span><span>Allure</span><span>Jenkins</span></div>
+            <a class="collection-link" href="https://github.com/SerhiiKalinin/wdio_philosophy_platform_ui" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9A11.1 11.1 0 0 0 8.5 22.5c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.97 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.97.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              <span>Open WebdriverIO repository</span>
+            </a>
           </div>
           <div class="project-preview code-preview" aria-label="Example WebdriverIO registration test code">
             <div class="code-head"><i></i><i></i><i></i><span>registration.e2e.ts</span></div>
@@ -189,7 +193,46 @@
             <button type="button" class="manual-tab is-active" id="automation-tab-webdriverio" role="tab" aria-selected="true" aria-controls="automation-panel-webdriverio">WebdriverIO</button>
             <button type="button" class="manual-tab" id="automation-tab-playwright" role="tab" aria-selected="false" aria-controls="automation-panel-playwright" tabindex="-1">Playwright</button>
           </div>
-          <div class="manual-tab-panel" id="automation-panel-webdriverio" role="tabpanel" aria-labelledby="automation-tab-webdriverio"></div>
+          <div class="manual-tab-panel" id="automation-panel-webdriverio" role="tabpanel" aria-labelledby="automation-tab-webdriverio">
+            <article class="manual-example bug-example">
+              <div class="manual-example-heading"><div><h4>WebdriverIO test execution</h4><span class="platform-label">WebdriverIO smoke tests running in Jenkins</span></div></div>
+              <video class="wdio-demo-video" controls preload="metadata" playsinline>
+                <source src="assets/automation-videos/wdio-jenkins-execution.mp4" type="video/mp4">
+                Your browser does not support video playback.
+              </video>
+              <p class="bug-summary">This video shows smoke tests for the Philosophy Platform running in Jenkins. The Smoke report is paired with selected regression test examples covering two pages. Together, they demonstrate the testing workflow and CI integration; they are a sample for demonstration purposes, not complete project coverage.</p>
+            </article>
+            <div class="manual-tabs report-tabs" role="tablist" aria-label="WebdriverIO test reports">
+              <button type="button" class="manual-tab is-active" id="wdio-tab-smoke" role="tab" aria-selected="true" aria-controls="wdio-panel-smoke">Smoke</button>
+              <button type="button" class="manual-tab" id="wdio-tab-regression" role="tab" aria-selected="false" aria-controls="wdio-panel-regression" tabindex="-1">Regression</button>
+            </div>
+            <div class="manual-tab-panel" id="wdio-panel-smoke" role="tabpanel" aria-labelledby="wdio-tab-smoke">
+              <div class="allure-embed">
+                <h4 class="allure-embed-title">WebdriverIO Smoke Test Report</h4>
+                <div class="mobile-allure" data-report-root="/wdio-reports/smoke" aria-label="Mobile WebdriverIO smoke test report" hidden>
+                  <div class="mobile-report-toolbar">
+                    <span class="mobile-report-brand"><span class="allure-mark" aria-hidden="true"></span>Allure Report</span>
+                    <a class="mobile-report-build" href="/wdio-reports/smoke/index.html" target="_blank" rel="noreferrer">Full report ↗</a>
+                  </div>
+                  <div class="mobile-report-content" aria-live="polite"><p class="mobile-report-loading">Loading test results…</p></div>
+                </div>
+                <iframe src="/wdio-reports/smoke/index.html" title="Interactive WebdriverIO smoke test report" loading="lazy"></iframe>
+              </div>
+            </div>
+            <div class="manual-tab-panel" id="wdio-panel-regression" role="tabpanel" aria-labelledby="wdio-tab-regression" hidden>
+              <div class="allure-embed">
+                <h4 class="allure-embed-title">WebdriverIO Regression Test Report</h4>
+                <div class="mobile-allure" data-report-root="/wdio-reports/regression" data-group-by-suite="true" aria-label="Mobile WebdriverIO regression test report" hidden>
+                  <div class="mobile-report-toolbar">
+                    <span class="mobile-report-brand"><span class="allure-mark" aria-hidden="true"></span>Allure Report</span>
+                    <a class="mobile-report-build" href="/wdio-reports/regression/index.html" target="_blank" rel="noreferrer">Full report ↗</a>
+                  </div>
+                  <div class="mobile-report-content" aria-live="polite"><p class="mobile-report-loading">Loading test results…</p></div>
+                </div>
+                <iframe src="/wdio-reports/regression/index.html" title="Interactive WebdriverIO regression test report" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
           <div class="manual-tab-panel" id="automation-panel-playwright" role="tabpanel" aria-labelledby="automation-tab-playwright" hidden></div>
         </section>
       </article>
