@@ -1,6 +1,0 @@
-{
-  "name": "Tracy Wunsch",
-  "email": "1794318213902student@example.com",
-  "password": "passDefault1!",
-  "password_confirmation": "qwertyuiopas"
-}

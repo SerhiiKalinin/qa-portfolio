@@ -1,0 +1,9 @@
+const timestamp = Date.now();
+const userEmail = `${timestamp}student@example.com`;
+pm.variables.set("userEmail", userEmail);
+
+let userName = pm.variables.replaceIn('{{$randomFullName}}');
+pm.variables.set("userName", userName);
+
+let shortPassword = "passDefault";
+pm.variables.set("shortPassword", shortPassword);

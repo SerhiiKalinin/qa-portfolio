@@ -1,0 +1,6 @@
+const timestamp = Date.now();
+const userEmail = `${timestamp}student@`;
+pm.collectionVariables.set("userEmailInvalid", userEmail);
+
+let userName = pm.variables.replaceIn('{{$randomFullName}}');
+pm.variables.set("userName", userName);

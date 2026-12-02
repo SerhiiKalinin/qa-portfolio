@@ -1,0 +1,257 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+const schema = {
+    type: "object",
+    required: [
+        "current_page",
+        "data",
+        "first_page_url",
+        "from",
+        "last_page",
+        "last_page_url",
+        "links",
+        "next_page_url",
+        "path",
+        "per_page",
+        "prev_page_url",
+        "to",
+        "total"
+    ],
+    properties: {
+        current_page: {
+            type: "integer"
+        },
+        data: {
+            type: "array",
+            items: {
+                type: "object",
+                required: [
+                    "id",
+                    "name",
+                    "slug",
+                    "short_bio",
+                    "biography",
+                    "image_path",
+                    "created_at",
+                    "updated_at",
+                    "deleted_at",
+                    "posts_count",
+                    "avatar_path",
+                    "schools"
+                ],
+                properties: {
+                    id: {
+                        type: "integer"
+                    },
+                    name: {
+                        type: "string"
+                    },
+                    slug: {
+                        type: "string"
+                    },
+                    short_bio: {
+                        type: ["string", "null"]
+                    },
+                    biography: {
+                        type: ["string", "null"]
+                    },
+                    image_path: {
+                        type: ["string", "null"]
+                    },
+                    created_at: {
+                        type: "string",
+                        format: "date-time"
+                    },
+                    updated_at: {
+                        type: "string",
+                        format: "date-time"
+                    },
+                    deleted_at: {
+                        type: ["string", "null"],
+                        format: "date-time"
+                    },
+                    posts_count: {
+                        type: "integer"
+                    },
+                    avatar_path: {
+                        type: ["string", "null"]
+                    },
+                    schools: {
+                        type: "array",
+                        items: {
+                            type: "object",
+                            required: [
+                                "id",
+                                "name",
+                                "slug",
+                                "short_description",
+                                "description",
+                                "image_path",
+                                "created_at",
+                                "updated_at",
+                                "deleted_at",
+                                "pivot"
+                            ],
+                            properties: {
+                                id: {
+                                    type: "integer"
+                                },
+                                name: {
+                                    type: "string"
+                                },
+                                slug: {
+                                    type: "string"
+                                },
+                                short_description: {
+                                    type: ["string", "null"]
+                                },
+                                description: {
+                                    type: ["string", "null"]
+                                },
+                                image_path: {
+                                    type: ["string", "null"]
+                                },
+                                created_at: {
+                                    type: "string",
+                                    format: "date-time"
+                                },
+                                updated_at: {
+                                    type: "string",
+                                    format: "date-time"
+                                },
+                                deleted_at: {
+                                    type: ["string", "null"],
+                                    format: "date-time"
+                                },
+                                pivot: {
+                                    type: "object",
+                                    required: [
+                                        "philosopher_id",
+                                        "school_id",
+                                        "created_at"
+                                    ],
+                                    properties: {
+                                        philosopher_id: {
+                                            type: "integer"
+                                        },
+                                        school_id: {
+                                            type: "integer"
+                                        },
+                                        created_at: {
+                                            type: "string",
+                                            format: "date-time"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        first_page_url: {
+            type: "string"
+        },
+        from: {
+            type: ["integer", "null"]
+        },
+        last_page: {
+            type: "integer"
+        },
+        last_page_url: {
+            type: "string"
+        },
+        links: {
+            type: "array",
+            items: {
+                type: "object",
+                required: [
+                    "url",
+                    "label",
+                    "page",
+                    "active"
+                ],
+                properties: {
+                    url: {
+                        type: ["string", "null"]
+                    },
+                    label: {
+                        type: "string"
+                    },
+                    page: {
+                        type: ["integer", "null"]
+                    },
+                    active: {
+                        type: "boolean"
+                    }
+                }
+            }
+        },
+        next_page_url: {
+            type: ["string", "null"]
+        },
+        path: {
+            type: "string"
+        },
+        per_page: {
+            type: "integer"
+        },
+        prev_page_url: {
+            type: ["string", "null"]
+        },
+        to: {
+            type: ["integer", "null"]
+        },
+        total: {
+            type: "integer"
+        }
+    }
+};
+
+pm.test("Philosophers list matches JSON Schema", function () {
+    pm.response.to.have.jsonSchema(schema);
+});
+
+pm.test("Philosophers have IDs", function () {
+    pm.collectionVariables.set("philosopherIds", JSON.stringify([]));
+    const response = pm.response.json();
+    const philosophers = response?.data;
+    pm.expect(philosophers).to.be.an("array").that.is.not.empty;
+    const philosopherIds = philosophers.map(philosopher => philosopher?.id);
+    pm.expect(philosopherIds.every(id => Number.isInteger(id))).to.be.true;
+
+    pm.collectionVariables.set(
+        "philosopherIds",
+        JSON.stringify(philosopherIds)
+    );
+});
+
+pm.test("Random philosopher ID and name are selected", function () {
+    const response = pm.response.json();
+    const philosophers = response?.data;
+    const philosopherIds = JSON.parse(
+        pm.collectionVariables.get("philosopherIds") || "[]"
+    );
+    pm.expect(philosophers, "Response data should be an array")
+        .to.be.an("array").that.is.not.empty;
+    pm.expect(philosopherIds, "Philosopher IDs should be available")
+        .to.be.an("array").that.is.not.empty;
+
+    const randomIndex = Math.floor(Math.random() * philosopherIds.length);
+    const philosopherId = philosopherIds[randomIndex];
+
+    const philosopher = philosophers.find(item => item?.id === philosopherId);
+
+    pm.expect(philosopher, "Selected philosopher should exist").to.exist;
+    pm.expect(philosopher.name, "Philosopher should have a name")
+        .to.be.a("string").that.is.not.empty;
+
+    pm.collectionVariables.set("philosopherId", philosopher.id);
+    pm.collectionVariables.set("philosopherName", philosopher.name);
+});

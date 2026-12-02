@@ -1,0 +1,15 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 422", function () {
+    pm.response.to.have.status(422);
+});
+
+pm.test("The email field must be a valid email address", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.message).to.eql("The email field must be a valid email address.");
+});
+
+pm.variables.unset("userEmail");
+pm.variables.unset("userName");

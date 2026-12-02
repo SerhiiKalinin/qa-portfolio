@@ -1,0 +1,2 @@
+let perPage = 20;
+pm.collectionVariables.set("perPage", perPage);

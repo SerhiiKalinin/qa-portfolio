@@ -1,0 +1,4 @@
+const schoolsWithPosts = pm.collectionVariables.get("schoolsWithPosts");
+const randomIndex = Math.floor(Math.random() * schoolsWithPosts.length);
+const schoolWithPosts = schoolsWithPosts[randomIndex];
+pm.collectionVariables.set("schoolWithPosts", schoolWithPosts);

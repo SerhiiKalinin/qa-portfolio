@@ -1,0 +1,2 @@
+let updatedPassword = "updatedPassword"
+pm.collectionVariables.set("userNameUpdated", updatedPassword)

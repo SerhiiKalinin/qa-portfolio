@@ -1,0 +1,15 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 422", function () {
+    pm.response.to.have.status(422);
+});
+
+pm.test("The password field must be at least 12 characters", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.message).to.eql("The password field must be at least 12 characters.");
+});
+
+pm.variables.unset("userEmail");
+pm.variables.unset("userName");

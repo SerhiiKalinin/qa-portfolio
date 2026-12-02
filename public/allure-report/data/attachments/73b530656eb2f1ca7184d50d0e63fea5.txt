@@ -1,0 +1,69 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Users roles is 'student'", function () {
+    var jsonData = pm.response.json();
+    let role = jsonData?.data?.role;
+    pm.expect(role).to.eql("student");
+});
+
+let email = pm.collectionVariables.get("userEmail");
+pm.test(`Settings: email matches '${email}'`, function () {
+    var jsonData = pm.response.json();
+    let emailReceived = jsonData?.data?.email;
+    pm.expect(emailReceived).to.eql(email);
+});
+
+let name = pm.collectionVariables.get("userName")
+pm.test(`Users name matches "${name}"`, function () {
+    var jsonData = pm.response.json();
+    let nameReceived = jsonData?.data?.name;
+    pm.expect(nameReceived).to.eql(name);
+});
+
+const schema = {
+    type: "object",
+    required: ["data"],
+    properties: {
+        data: {
+            type: "object",
+            required: [
+                "id",
+                "name",
+                "email",
+                "role",
+                "philosopherId",
+                "avatar_path"
+            ],
+            properties: {
+                id: {
+                    type: "integer"
+                },
+                name: {
+                    type: "string"
+                },
+                email: {
+                    type: "string"
+                },
+                role: {
+                    type: "string"
+                },
+                philosopherId: {
+                    type: ["integer", "null"]
+                },
+                avatar_path: {
+                    type: ["string", "null"]
+                }
+            }
+        }
+    }
+};
+
+pm.test("Response matches JSON Schema", function () {
+    pm.response.to.have.jsonSchema(schema);
+});

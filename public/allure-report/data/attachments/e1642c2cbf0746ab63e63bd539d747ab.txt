@@ -1,0 +1,4 @@
+{
+  "email": "1796132840390student@example.com",
+  "password": "{{updatedPassword}}"
+}

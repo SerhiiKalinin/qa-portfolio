@@ -1,0 +1,13 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+let philosopher = pm.collectionVariables.get("philosopherName")
+pm.test(`Student finished to follow ${philosopher}`, function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData?.data?.following).to.eql(false);
+});

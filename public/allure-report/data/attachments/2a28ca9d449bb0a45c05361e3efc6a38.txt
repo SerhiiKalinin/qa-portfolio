@@ -1,0 +1,1 @@
+{"token_type":"Bearer","access_token":"73|GlQvzyBvt2fIDYkGRmOKDmikRZQWTbSv4XbOcUjYb9e9a4a4","expires_at":"2026-12-31T13:47:22+00:00","user":{"id":117,"name":"Misty Durgan","email":"1796132840390student@example.com","role":"student","philosopherId":null,"avatar_path":null}}

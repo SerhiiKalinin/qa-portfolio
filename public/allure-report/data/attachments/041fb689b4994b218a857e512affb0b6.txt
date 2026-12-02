@@ -1,0 +1,6 @@
+{
+  "name": "Latoya Sipes",
+  "email": "1796132839804student@example.com",
+  "password": "passDefault1!",
+  "password_confirmation": "qwertyuiopas"
+}

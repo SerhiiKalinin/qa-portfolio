@@ -1,0 +1,21 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Access token received", function () {
+    var jsonData = pm.response.json();
+    let access_token = jsonData?.access_token
+    pm.expect(jsonData.access_token).to.exist;
+    pm.collectionVariables.set("access_token", access_token)
+});
+
+pm.test("Email matches", function () {
+    var jsonData = pm.response.json();
+    let emailReceived = jsonData?.user?.email;
+    let email = pm.collectionVariables.get("userEmail");
+    pm.expect(emailReceived).to.eql(email);
+});

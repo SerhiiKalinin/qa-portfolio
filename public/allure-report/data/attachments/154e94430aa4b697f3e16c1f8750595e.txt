@@ -1,0 +1,12 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 401", function () {
+    pm.response.to.have.status(401);
+});
+
+pm.test("Student is unable to login with the old password if the password was changed", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.message).to.eql("Invalid credentials.");
+});

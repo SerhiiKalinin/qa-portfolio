@@ -1,0 +1,59 @@
+pm.test("Response time is less than 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+const schema = {
+    type: "object",
+    required: ["data"],
+    properties: {
+        data: {
+            type: "object",
+            required: [
+                "id",
+                "name",
+                "slug",
+                "short_bio",
+                "biography",
+                "image_path",
+                "created_at",
+                "updated_at",
+                "deleted_at",
+                "schools"
+            ],
+            properties: {
+                id: { type: "integer" },
+                name: { type: "string" },
+                slug: { type: "string" },
+                short_bio: { type: ["string", "null"] },
+                biography: { type: ["string", "null"] },
+                image_path: { type: ["string", "null"] },
+                created_at: { type: "string", format: "date-time" },
+                updated_at: { type: "string", format: "date-time" },
+                deleted_at: {
+                    type: ["string", "null"],
+                    format: "date-time"
+                },
+                schools: {
+                    type: "array",
+                    items: {
+                        type: "object"
+                    }
+                }
+            }
+        }
+    }
+};
+
+pm.test("Philosopher response matches JSON Schema", function () {
+    pm.response.to.have.jsonSchema(schema);
+});
+
+let name = pm.collectionVariables.get("philosopherName")
+pm.test(`Philosopher name matches the name of philosopher taken in the list - ${name}`, function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData?.data?.name).to.eql(name);
+});

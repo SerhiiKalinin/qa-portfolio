@@ -1,0 +1,1 @@
+{"token_type":"Bearer","access_token":"74|W6Idq2uC4Mq6tWxGTBYXbwTnlohjWvT8T5hdAsQMea8335ff","expires_at":"2026-12-31T13:47:29+00:00","user":{"id":117,"name":"updatedPassword","email":"1796132840390student@example.com","role":"student","philosopherId":null,"avatar_path":null}}
