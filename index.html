@@ -185,12 +185,12 @@
           <button class="project-action" type="button" aria-expanded="false" aria-controls="automation-details"><span>View Details</span></button>
         </div>
         <section class="details-panel" id="automation-details" hidden aria-label="Automation testing details">
-          <h3>WebdriverIO UI automation examples</h3>
-          <div class="detail-grid">
-            <div><h4>Example flow</h4><p>Automate student registration and verify that the expected overview appears after successful submission.</p></div>
-            <div><h4>Project structure</h4><p>Use TypeScript and the Page Object Model to keep page interactions and test scenarios organized.</p></div>
-            <div><h4>Feedback</h4><p>Generate Allure reports and connect test execution with Jenkins CI.</p></div>
+          <div class="manual-tabs automation-tabs" role="tablist" aria-label="Automation testing framework examples">
+            <button type="button" class="manual-tab is-active" id="automation-tab-webdriverio" role="tab" aria-selected="true" aria-controls="automation-panel-webdriverio">WebdriverIO</button>
+            <button type="button" class="manual-tab" id="automation-tab-playwright" role="tab" aria-selected="false" aria-controls="automation-panel-playwright" tabindex="-1">Playwright</button>
           </div>
+          <div class="manual-tab-panel" id="automation-panel-webdriverio" role="tabpanel" aria-labelledby="automation-tab-webdriverio"></div>
+          <div class="manual-tab-panel" id="automation-panel-playwright" role="tabpanel" aria-labelledby="automation-tab-playwright" hidden></div>
         </section>
       </article>
     </div>
