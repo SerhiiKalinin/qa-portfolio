@@ -33,7 +33,7 @@
   <main id="main" class="page" >
     <section class="intro" id="portfolio" aria-labelledby="page-title">
       <h1 id="page-title">Portfolio</h1>
-      <p>Real QA examples that demonstrate my experience in API testing, manual testing, and test automation with WebdriverIO. All examples are based on a web application I developed specifically for this portfolio (Philosophy Platform) to demonstrate my QA skills in a practical, real-world context.</p>
+      <p>Real QA examples that demonstrate my experience in API testing, manual testing, and test automation. All examples are based on a web application I developed specifically for this portfolio (Philosophy Platform) to demonstrate my QA skills in a practical, real-world context.</p>
     </section>
     <div class="project-list">
       <article class="project-card manual" id="manual-testing" aria-labelledby="manual-title">
@@ -171,20 +171,19 @@
         <div class="project-main">
           <div class="project-overview">
             <h2 id="automation-title">Automation testing examples</h2>
-            <p>Automated UI tests with WebdriverIO. Project setup, Page Object Model, TypeScript, Allure reporting and CI integration (Jenkins).</p>
-            <div class="tags"><span>WebdriverIO</span><span>TypeScript</span><span>Allure</span><span>Jenkins</span></div>
-            <a class="collection-link" href="https://github.com/SerhiiKalinin/wdio_philosophy_platform_ui" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9A11.1 11.1 0 0 0 8.5 22.5c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.97 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.97.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
-              <span>Open WebdriverIO repository</span>
-            </a>
+            <p>Automated UI tests with WebdriverIO and Playwright. Project setup, Page Object Model, TypeScript, Allure reporting and Jenkins CI. The Playwright suite covers guest and student journeys, authentication, navigation, search, settings, and follow/unfollow flows. It includes mobile Chrome and Safari projects, failure-retained traces, HTML reporting, and GitHub Actions workflows for smoke, critical, and full-suite runs.</p>
+            <div class="tags"><span>WebdriverIO</span><span>Playwright</span><span>TypeScript</span><span>Allure</span><span>Jenkins</span><span>GitHub Actions</span></div>
           </div>
-          <div class="project-preview code-preview" aria-label="Example WebdriverIO registration test code">
-            <div class="code-head"><i></i><i></i><i></i><span>registration.e2e.ts</span></div>
-            <pre><span class="line">1</span> it(<b>'should register a new student'</b>, async () =&gt; {
-<span class="line">2</span>   <em>await</em> RegistrationPage.open();
-<span class="line">3</span>   <em>await</em> RegistrationPage.register(user);
-<span class="line">4</span>   <em>await</em> expect(OverviewPage.title()).toBeVisible();
-<span class="line">5</span> });</pre>
+          <div class="project-preview code-preview" aria-label="Example Playwright registration test code">
+            <div class="code-head"><i></i><i></i><i></i><span>student_settings_validation.spec.ts</span></div>
+            <pre><span class="line">1</span> <em>test</em>(<b>'Student can update name'</b>, async ({ <span class="code-token">page</span> }) =&gt; {
+<span class="line">2</span>   <em>const</em> name = <span class="code-token">Date</span>.<span class="code-token">now</span>().<span class="code-token">toString</span>();
+<span class="line">3</span>   <em>await</em> page.<span class="code-token">getByTestId</span>(settings.nameInput).<span class="code-token">fill</span>(name);
+<span class="line">4</span>   <em>await</em> page.<span class="code-token">getByTestId</span>(settings.saveChangesButton).<span class="code-token">click</span>();
+<span class="line">5</span>   <em>await</em> expect(page.<span class="code-token">getByTestId</span>(settings.settingsSuccessMessage)).<span class="code-token">toBeVisible</span>();
+<span class="line">6</span>   <em>await</em> expect(page.<span class="code-token">getByTestId</span>(settings.settingsSuccessMessage)).not.<span class="code-token">toBeVisible</span>({ timeout: 6000 });
+<span class="line">7</span>   <em>await</em> commonHelper.<span class="code-token">elementHasValue</span>(page, settings.nameInput, name);
+<span class="line">8</span> });</pre>
           </div>
           <button class="project-action" type="button" aria-expanded="false" aria-controls="automation-details"><span>View Details</span></button>
         </div>
@@ -201,6 +200,10 @@
                 Your browser does not support video playback.
               </video>
               <p class="bug-summary">This video shows smoke tests for the Philosophy Platform running in Jenkins. The Smoke report is paired with selected regression test examples covering two pages. Together, they demonstrate the testing workflow and CI integration; they are a sample for demonstration purposes, not complete project coverage.</p>
+              <a class="collection-link" href="https://github.com/SerhiiKalinin/wdio_philosophy_platform_ui" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9A11.1 11.1 0 0 0 8.5 22.5c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.97 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.97.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                <span>Open WebdriverIO repository</span>
+              </a>
             </article>
             <div class="manual-tabs report-tabs" role="tablist" aria-label="WebdriverIO test reports">
               <button type="button" class="manual-tab is-active" id="wdio-tab-smoke" role="tab" aria-selected="true" aria-controls="wdio-panel-smoke">Smoke</button>
@@ -233,7 +236,24 @@
               </div>
             </div>
           </div>
-          <div class="manual-tab-panel" id="automation-panel-playwright" role="tabpanel" aria-labelledby="automation-tab-playwright" hidden></div>
+          <div class="manual-tab-panel" id="automation-panel-playwright" role="tabpanel" aria-labelledby="automation-tab-playwright" hidden>
+            <article class="manual-example bug-example">
+              <div class="manual-example-heading"><div><h4>Playwright test execution</h4><span class="platform-label">Local run: iOS emulation and critical test suite</span></div></div>
+              <video class="playwright-demo-video" controls preload="metadata" playsinline>
+                <source src="assets/automation-videos/playwright-example.mp4" type="video/mp4">
+                Your browser does not support video playback.
+              </video>
+              <p class="bug-summary">This video shows a local Playwright run with iOS emulation, followed by the critical test suite. (The Philosophy Platform is only deployed locally, so GitHub Actions CI integration is not fully implemented.)</p>
+              <a class="collection-link" href="https://github.com/SerhiiKalinin/playwright_philosophy_platform_ui" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9A11.1 11.1 0 0 0 8.5 22.5c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.97 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.97.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                <span>Open Playwright repository</span>
+              </a>
+            </article>
+            <div class="allure-embed playwright-report-embed">
+              <h4 class="allure-embed-title">Playwright HTML Test Report</h4>
+              <iframe src="/playwright-report/index.html" title="Interactive Playwright HTML test report" loading="lazy"></iframe>
+            </div>
+          </div>
         </section>
       </article>
     </div>
