@@ -113,4 +113,10 @@
 .example-tab:not(.is-active){color:#9fb4c7;background:#102235}
 .example-tab.is-active{color:#00d0f4;background:rgba(0,189,240,.2)}
 @media(max-width:640px){.example-tab{padding:10px 8px;font-size:13px}}
-.bug-example .wdio-demo-video+.bug-summary{margin-top:16px}
+
+/* Stack the two automation repository links for easier scanning. */
+.automation .collection-link{display:flex;width:fit-content}
+.code-preview .code-token{color:#73daca}
+.bug-example .wdio-demo-video+.bug-summary,.bug-example .playwright-demo-video+.bug-summary{margin-top:16px}
+.playwright-report-embed iframe{height:900px}
+@media(max-width:640px){.playwright-report-embed iframe{display:block;height:75vh;min-height:600px}}
